@@ -12,8 +12,6 @@ import collections
 import ghidra.program.model.lang.OperandType as OperandType
 import ghidra.program.model.lang.Register as Register
 import ghidra.program.model.address.AddressSet as AddressSet
-<<<<<<< Updated upstream
-=======
 from ghidra.program.model.symbol import SymbolType
 from ghidra.program.model.data import Pointer
 from ghidra.program.database.data import ArrayDB
@@ -31,7 +29,6 @@ zhlfunctionspath = r'C:\Users\Juan\Documents\GitHub\IsaacZHL\libzhl\functions' #
 countfuncfails = 0
 countfuncmult = 0
 countfuncsucksex = 0
->>>>>>> Stashed changes
 
 MAKE_SIG_AT = collections.OrderedDict([
 	('fn', 'start of function'),
@@ -168,8 +165,6 @@ def process(start_at = MAKE_SIG_AT['fn'], min_length = 1):
 		print("Signature for", fn.getName())
 		print(*(b.ida_str() for b in byte_pattern))
 		print("".join(b.sig_str() for b in byte_pattern))
-<<<<<<< Updated upstream
-=======
 	if not len(matches) == 1:
 		if not zhlonly:
 			print('Signature matched', len(matches), 'locations:', *(matches))
@@ -705,15 +700,10 @@ def parse_all_zhl_files():
 
 #zhl func registering shenanigans
 
->>>>>>> Stashed changes
 
 if __name__ == "__main__":
 	fm = currentProgram.getFunctionManager()
 	fn = fm.getFunctionContaining(currentAddress)
-<<<<<<< Updated upstream
-	if not fn:
-		printerr("Not in a function")
-=======
 
 	start_at = askChoice("makesig", "Action:", MAKE_SIG_AT.values(), MAKE_SIG_AT['fn'])
 	
@@ -728,7 +718,6 @@ if __name__ == "__main__":
 		print("Broken Function Sigs:", countfuncfails)
 		print("Duplicate Function Matches:", countfuncmult)
 		print("Functions Identified:", countfuncsucksex)
->>>>>>> Stashed changes
 	else:
 		start_at = askChoice("makesig", "Make sig at:", MAKE_SIG_AT.values(), MAKE_SIG_AT['fn'])
 		
